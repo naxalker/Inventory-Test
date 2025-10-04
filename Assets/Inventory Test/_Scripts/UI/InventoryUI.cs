@@ -14,6 +14,7 @@ public class InventoryUI : MonoBehaviour
 
     [Header("Side Panel")]
     [SerializeField] private GameObject _sidePanel;
+    [SerializeField] private Button _sortButton;
     [SerializeField] private Image _itemIconImage;
     [SerializeField] private TextMeshProUGUI _itemNameText;
     [SerializeField] private TextMeshProUGUI _itemDescriptionText;
@@ -46,6 +47,7 @@ public class InventoryUI : MonoBehaviour
         _inventory.OnInventoryChanged += InventoryChangedHandler;
         _useButton.onClick.AddListener(() => UseButtonClickedHandler());
         _dropButton.onClick.AddListener(() => DropButtonClickedHandler());
+        _sortButton.onClick.AddListener(() => _inventory.Sort());
     }
 
     private void OnDestroy()

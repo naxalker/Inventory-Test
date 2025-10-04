@@ -133,6 +133,23 @@ public class Inventory : IInitializable
         NotifyInventoryChanged();
     }
 
+    public void Sort()
+    {
+        _slots.Sort((a, b) =>
+        {
+            if (a.Item == null && b.Item == null) return 0;
+            if (a.Item == null) return 1;
+            if (b.Item == null) return -1;
+
+            int typeComparison = a.Item.ItemData.Type.CompareTo(b.Item.ItemData.Type);
+            if (typeComparison != 0) return typeComparison;
+
+            return string.Compare(a.Item.ItemData.Name, b.Item.ItemData.Name, StringComparison.Ordinal);
+        });
+
+        NotifyInventoryChanged();
+    }
+
     public ItemData GetItemData(int index) => _slots[index].Item?.ItemData;
 
     private void NotifyInventoryChanged()
